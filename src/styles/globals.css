@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: "Inter", system-ui, sans-serif;
+    --font-playfair: "Playfair Display", Georgia, serif;
+    --header-h: 4.5rem;
+  }
+
+  * {
+    @apply border-neutral-200;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-cream text-ink antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible, accessible focus states (§1 focus-states) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-clinic-500 ring-offset-2 ring-offset-cream;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-ink;
+    text-wrap: balance;
+  }
+
+  /* Tabular figures for prices/numbers (§6 number-tabular) */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Respect 100dvh on mobile (§5 viewport-units) */
+  @supports (height: 100dvh) {
+    .h-screen-safe {
+      height: 100dvh;
+    }
+    .min-h-screen-safe {
+      min-height: 100dvh;
+    }
+  }
+
+  ::selection {
+    @apply bg-clinic-200 text-clinic-900;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-neutral-100;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-clinic-300;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-clinic-400;
+  }
+}
+
+@layer components {
+  /* Glass morphism surface (effects-match-style) */
+  .glass {
+    @apply border border-white/40 bg-white/70 backdrop-blur-xl;
+  }
+
+  .glass-dark {
+    @apply border border-white/10 bg-clinic-900/70 backdrop-blur-xl;
+  }
+
+  /* Gradient text accent */
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-400 via-gold-500 to-gold-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-clinic {
+    @apply bg-gradient-to-r from-clinic-600 via-clinic-500 to-clinic-600 bg-clip-text text-transparent;
+  }
+
+  /* Section heading eyebrow */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-clinic-200 bg-clinic-50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-clinic-700;
+  }
+
+  /* Decorative gradient divider */
+  .divider-gradient {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-clinic-300 to-transparent;
+  }
+
+  /* Skip link for keyboard users (§1 skip-links) */
+  .skip-link {
+    @apply sr-only z-[100] rounded-md bg-clinic-600 px-4 py-2 text-white;
+  }
+  .skip-link:focus {
+    @apply not-sr-only absolute left-4 top-4;
+  }
+
+  /* Animated underline link */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-clinic-500 transition-all duration-300;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  /* Clamp helper for responsive headings without layout shift */
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Hide scrollbar (for carousels) but keep scroll */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Perspective container for 3D card tilt */
+  .perspective {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}

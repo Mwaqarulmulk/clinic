@@ -1,0 +1,45 @@
+{
+  "name": "smile-district-web",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Smile District Dental & Aesthetic Clinic — Premium 3D marketing website",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "optimize:model": "node scripts/optimize-glb.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "9.114.3",
+    "@react-three/fiber": "8.17.10",
+    "clsx": "2.1.1",
+    "framer-motion": "11.15.0",
+    "lenis": "^1.1.18",
+    "lucide-react": "0.469.0",
+    "next": "14.2.21",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwind-merge": "2.6.0",
+    "three": "0.171.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.1.4",
+    "@gltf-transform/extensions": "^4.1.4",
+    "@gltf-transform/functions": "^4.1.4",
+    "@types/node": "20.17.12",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "@types/three": "0.171.0",
+    "autoprefixer": "10.4.20",
+    "draco3dgltf": "^1.5.7",
+    "eslint": "8.57.1",
+    "eslint-config-next": "14.2.21",
+    "meshoptimizer": "^1.1.1",
+    "postcss": "8.4.49",
+    "sharp": "^0.33.5",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.7.3"
+  }
+}

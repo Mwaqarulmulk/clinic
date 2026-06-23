@@ -1,0 +1,10 @@
+{
+  "name": "Smile District — Dental & Aesthetic Clinic",
+  "short_name": "Smile District",
+  "description": "Bahria Town's highest-rated dental & aesthetic clinic.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#14b8a0",
+  "icons": []
+}
